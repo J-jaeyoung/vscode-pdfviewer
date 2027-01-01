@@ -2,6 +2,14 @@ import * as vscode from 'vscode';
 import { HighlightStore } from './highlights';
 import { PdfPreview } from './pdfPreview';
 
+/** Identifies a file; Windows paths are the same file in any letter case. */
+function resourceKey(uri: vscode.Uri): string {
+  const key = uri.toString();
+  return process.platform === 'win32' && uri.scheme === 'file'
+    ? key.toLowerCase()
+    : key;
+}
+
 export class PdfCustomProvider implements vscode.CustomReadonlyEditorProvider {
   public static readonly viewType = 'pdf.preview';
 
@@ -59,15 +67,15 @@ export class PdfCustomProvider implements vscode.CustomReadonlyEditorProvider {
 
   /** An open preview of `resource`, preferring the active one. */
   public findPreview(resource: vscode.Uri): PdfPreview | undefined {
-    const key = resource.toString();
+    const key = resourceKey(resource);
     if (
       this._activePreview &&
-      this._activePreview.resource.toString() === key
+      resourceKey(this._activePreview.resource) === key
     ) {
       return this._activePreview;
     }
     for (const preview of this._previews) {
-      if (preview.resource.toString() === key) {
+      if (resourceKey(preview.resource) === key) {
         return preview;
       }
     }

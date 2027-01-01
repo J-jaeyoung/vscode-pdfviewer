@@ -129,6 +129,18 @@ export class PdfPreview extends Disposable {
     this.webviewEditor.webview.postMessage({ type: 'reveal', id });
   }
 
+  /**
+   * Brings this preview to the front and scrolls so that the point `y` (a
+   * fraction of the page's height from its top) is at the top of the view.
+   */
+  public revealPosition(page: number, y: number): void {
+    if (this._previewState === 'Disposed') {
+      return;
+    }
+    this.webviewEditor.reveal(this.webviewEditor.viewColumn);
+    this.webviewEditor.webview.postMessage({ type: 'goto', page, y });
+  }
+
   private postCommand(command: string): void {
     if (this._previewState !== 'Disposed') {
       this.webviewEditor.webview.postMessage({ type: 'command', command });

@@ -41,6 +41,12 @@ and scrolls so the body's left edge lines up with the view; the line at the top 
 The body is measured from the page's text, so margin notes such as arXiv stamps and line numbers are left out.
 While the PDF has focus this replaces VS Code's Open File.
 
+## Links to a position
+
+`vscode://tomoki1207.pdf/goto?file=<absolute path>&page=<number>&y=<0..1>` (values percent-encoded) opens a local PDF,
+or switches to its tab if it is already open, and scrolls so the point `y` of the way down the page is at the top of the view.
+`page` defaults to 1 and `y` to 0. VS Code sends the link to the window used last, and may ask before opening it.
+
 ## fzf-style find
 
 In the find bar (`Ctrl+F`), press `Ctrl+F` again to open an fzf-style finder; press it once more to go back to the normal find bar.

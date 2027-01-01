@@ -28,7 +28,8 @@
     "onCommand:pdf-preview.commentHighlight",
     "onCommand:pdf-preview.clearHighlights",
     "onCommand:pdf-preview.revealHighlight",
-    "onView:pdf-preview.comments"
+    "onView:pdf-preview.comments",
+    "onUri"
   ],
   "main": "./out/src/extension",
   "contributes": {
